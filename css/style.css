@@ -20,6 +20,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
@@ -49,7 +50,7 @@ nav a {
 }
 
 nav { 
-    padding: 10px;
+    padding: 15px;  
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -73,10 +74,11 @@ nav ul li a::after {
     width: 100%;
     height: 2px;
     background: var(--grafite);
-    bottom: -8px;
+    bottom: -13px;
     left: 0;
     transform: scaleX(0);
     transform-origin: center;
+    border-radius: 5px;
     transition: transform 0.3s ease-out;
 }
 
@@ -112,7 +114,8 @@ main section {
     background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 
-#hero a {
+#hero a,
+#contato a {
     margin-top: 10px;
     display: inline-block;
     text-decoration: none;
@@ -125,7 +128,8 @@ main section {
     transition: transform 0.45s cubic-bezier(0.3, 3, 0.5, 1);
 }
 
-#hero a:hover {
+#hero a:hover,
+#contato a:hover {
     transform: translateY(-3px);
     /* subida suave ao passar o mouse */
     transition: transform 0.2s ease-out;
@@ -180,7 +184,8 @@ main section {
 }
 
 .card ul,
-#habilidades ul {
+#habilidades ul,
+#interesses ul {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
@@ -188,7 +193,8 @@ main section {
 }
 
 .card li,
-#habilidades li {
+#habilidades li,
+#interesses li {
     font-size: 0.8rem;
     padding: 5px;
     border-radius: 4px;
@@ -214,7 +220,7 @@ main section {
 .sobre-texto {
     column-count: 2;
     column-gap: 48px;
-    column-rule: 1px dashed var(--grade)
+    column-rule: 1px dashed var(--grade);
 }
 
 .sobre-texto p{
@@ -222,16 +228,129 @@ main section {
     margin-bottom: 16px;
 }
 
-.grupos {
+.grupos,
+.notas {
     display: grid;
     gap: 30px;
     grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
 }
 
-#habilidades h3 {
+#habilidades h3,
+#interesses h3 {
     margin-top: 24px;
+    margin-bottom: 10px;
 }
 
+#habilidades,
+#interesses,
+#projetos,
+#sobre {
+    transition: transform 0.3s ease;
+}
 
+#habilidades:hover,
+#interesses:hover,
+#projetos:hover,
+#sobre:hover {
+    transform: scale(1.01);
+}
 
+.grupo,
+.nota {
+    transition: transform 0.3s ease;
+}
 
+.grupo:hover,
+.nota:hover {
+    transform: rotate(1.5deg) scale(1.03);
+}
+
+.grupo + .grupo,
+.nota + .nota {
+    border-left: 1px dashed var(--grade);
+    padding-left: 20px;
+}
+
+/* ===== CONTATO ===== */
+.contato-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* REQUISITO: border-image — borda listrada em amarelo e grafite */
+#imprimir {
+    margin-top: 10px;
+    padding: 4px 10px;
+    font-size: 1rem;
+    background-color: var(--papel);
+    color: var(--grafite);
+    cursor: pointer;
+    border: 3px solid;
+    border-image: repeating-linear-gradient(45deg, var(--amarelo) 0 6px, var(--grafite) 6px 12px) 3;
+}
+
+/* ===== FOOTER ===== */
+/* REQUISITO: 3º linear-gradient */
+footer {
+    background: linear-gradient(to bottom, var(--grafite-claro), var(--grafite));
+    color: var(--papel);
+    text-align: center;
+    padding: 24px;
+}
+
+/* Para telas de até 700px  */
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    main section {
+        padding: 50px 16px;
+    }
+
+    #hero h1 {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    .sobre-texto {
+        column-count: 1;
+    }
+
+}
+
+/* ===== IMPRESSÃO ===== */
+/* REQUISITO: Paged Media — folha A4 com margem de 2cm */
+@page {
+    size: A4;
+    margin: 2cm;
+}
+
+@media print {
+    /* esconde menu, botões e a animação */
+    header,
+    #hero a,
+    #imprimir {
+        display: none;
+    }
+
+    #hero h1::after {
+        animation: none;
+    }
+
+    /* fundo branco e texto preto para facilitar a leitura no papel */
+    body,
+    #hero {
+        background: white;
+        color: black;
+    }
+}
