@@ -244,14 +244,16 @@ main section {
 #habilidades,
 #interesses,
 #projetos,
-#sobre {
+#sobre,
+#contato {
     transition: transform 0.3s ease;
 }
 
 #habilidades:hover,
 #interesses:hover,
 #projetos:hover,
-#sobre:hover {
+#sobre:hover,
+#contato:hover{
     transform: scale(1.01);
 }
 
@@ -271,7 +273,6 @@ main section {
     padding-left: 20px;
 }
 
-/* ===== CONTATO ===== */
 .contato-links {
     display: flex;
     flex-wrap: wrap;
@@ -279,7 +280,7 @@ main section {
     gap: 12px;
 }
 
-/* REQUISITO: border-image — borda listrada em amarelo e grafite */
+/* border-image — borda listrada em amarelo e grafite */
 #imprimir {
     margin-top: 10px;
     padding: 4px 10px;
@@ -291,8 +292,7 @@ main section {
     border-image: repeating-linear-gradient(45deg, var(--amarelo) 0 6px, var(--grafite) 6px 12px) 3;
 }
 
-/* ===== FOOTER ===== */
-/* REQUISITO: 3º linear-gradient */
+/* 3º linear-gradient */
 footer {
     background: linear-gradient(to bottom, var(--grafite-claro), var(--grafite));
     color: var(--papel);
@@ -328,7 +328,6 @@ footer {
 
 }
 
-/* ===== IMPRESSÃO ===== */
 /* REQUISITO: Paged Media — folha A4 com margem de 2cm */
 @page {
     size: A4;
