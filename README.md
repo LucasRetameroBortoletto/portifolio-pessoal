@@ -2,6 +2,10 @@
 
 Projeto Integrador Final da Unidade Curricular **LIMA – Linguagem de Marcação**, do curso técnico em **Desenvolvimento de Sistemas**.
 
+## Link para acesso: 
+
+https://lucasretamerobortoletto.github.io/portifolio-pessoal/
+
 ## 1. Identificação
 
 | | |
