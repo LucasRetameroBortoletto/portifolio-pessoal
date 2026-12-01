@@ -217,6 +217,17 @@ main section {
     transform: rotate(0) scale(1.03);
 }
 
+.card img {
+    border: solid 2px transparent;
+    padding: 5px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card img:hover {
+    border-color: var(--grafite);
+    transform:  scale(1.04);
+}
+
 .sobre-texto {
     column-count: 2;
     column-gap: 48px;
