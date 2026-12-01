@@ -85,4 +85,4 @@ O tema escolhido foi **caderno técnico**, porque tem a ver comigo: um dos meus 
 
 ## 8. Como executar
 
-Basta abrir o arquivo `index.html` no navegador. Também funciona com a extensão **Live Server** do VS Code.
+Basta abrir o arquivo `index.html` no navegador. Também funciona com a extensão **Live Server** do VS Code. Ou via link de acesso (inicio do readme) 
